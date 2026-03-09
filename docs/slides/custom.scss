@@ -1,0 +1,21 @@
+
+/*-- scss:rules --*/
+.reveal div.block-rmk{
+  margin-left: .5em;
+  padding-left: .5em;
+  font-size: .7em;
+  border-left: .3rem solid #000000;
+  border-radius: .25rem;
+  background: #eeeeee;
+}
+
+.reveal div.block-rmk>p::before{
+  content: "Rmk. ";
+  font-weight: bold;
+  color: black;
+  font-family: "Times New Roman";
+}
+
+// #source1 {
+//   @import "../../.config/quarto/pygments";
+// }

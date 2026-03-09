@@ -1,0 +1,390 @@
+---
+title: "Lit Review"
+author:
+  name: Kazuki Hamada
+# date: "2026-01-13"
+highlight-style: github
+# engine: julia  #NOTE This takes a while for startup.
+bibliography: references.bib
+csl: "{{< env HOME  >}}/Templates/csl/chicago-author-date.csl"
+engine: markdown
+format:
+  revealjs:
+    html-math-method: katex
+    chalkboard: false
+---
+
+## CZ gate {.smaller}
+
+::::: {.columns}
+:::: {.column style="border-right: 1px solid black; width: 49%; padding-right:1%; margin: 0;"}
+
+$$
+U =
+\begin{pmatrix}
+1 & & &\\
+ & 1 & &\\
+  & & 1  &\\
+& & &e^{i\phi}
+\end{pmatrix}
+$$
+
+We need one gate to create a quantum entanglement,
+a bit in the past, [CR gate]{.highlight} was used.
+Now they are replaced with Flux-controllable qubit for better fidelity.
+
+We are gonna have this.
+
+::::
+:::: {.column style="width:44%;padding-left: 1%;"}
+
+::: {.callout-note}
+`CZ` gate and `CPHASE` gate are used synonymous.
+:::
+
+::: {.block-rmk}
+Hello world<br> hello
+:::
+
+::::
+:::::
+
+## Martinis (2014) {.smaller}
+
+:::: {layout="[[1, 1]]"}
+:::{.column}
+
+### Title
+
+[Fast Adiabatic qubit gates using only $\sigma_z$ control](https://arxiv.org/abs/1402.5467)
+
+### Prior Work
+
+Adiabatic CZ gate: near crossing of $\ket{11}$ and $\ket{20}$
+:::
+:::{.column}
+
+### Contribution
+
+- Proposing the Slepian waveform
+- Shortening the pulse duration maintaining the leakage error level
+
+:::
+::::
+
+```{=html}
+<iframe
+    id="pdf-frame"
+    src="https://arxiv.org/pdf/1402.5467"
+    style="width: 100%; height: 100%; border: 1px solid #ccc;"
+    allow="fullscreen">
+  </iframe>
+
+  <button class="draggable-box"
+    onclick="document.getElementById('pdf-frame').requestFullscreen()"
+    style="position: absolute; top: 80px; right: -50px; z-index: 10; padding: 5px 10px; cursor: pointer;">
+    ⤢ PDF
+  </button>
+```
+
+## Slepian Pulse{subtitle="(Martinis 2014)"}
+
+<style>
+@scope(#id086){
+  li::marker {
+      font-size: 1.2em;
+      content: "✔";
+      color: pink;
+  }
+}
+</style>
+
+::: {.absolute top=15% left=85% width=15%}
+
+```{=html}
+<figure>
+<img
+src="https://www.physics.ucsb.edu/sites/default/files/styles/medium_square/public/2025-10/Adobe%20Express%20-%20file%20%285%29.jpg?itok=nyCEMRhC"
+width="100%" alt="John Martinis" style="margin:0;"/>
+<figcaption style="text-align: center; font-size: 0.5em; margin-top=0;">John Martinis<br>Nobel Phys 2025</figcaption>
+</figure>
+```
+
+:::
+
+- Introduced by Martinis (2014).
+- Aim to reduce leakage error in CZ gate implementation <br>
+  using flux-tunable qubits.
+- Used in various quantum control tasks ever since.
+- Defined as the solution of the following optimization problem:
+  $$
+  \max_{f(t)} \frac{\int_{-B/2}^{B/2} |\hat{f}(\omega)|^2 d\omega}
+  {\int_{-\infty}^{\infty} | \hat{f}(\omega)|^2 d\omega}
+  \quad \text{s.t. } f(t) = 0 \text{ for } |t| > T/2
+  $$
+
+## Ding (2024) {.smaller}
+
+<style>
+#id602 {
+    text-decoration: none;
+    color: black;
+}
+#id602::after {
+    content: "🔗";
+    font-size: 0.8em;
+}
+</style>
+
+:::: {.columns}
+::: {.column style="border-right: 1px dashed gray; width: 49%; padding-right:1%; margin: 0;"}
+
+### Title
+
+[Pulse Design of Baseband Flux Control for Adiabatic Controlled-Phase Gates in Superconducting Circuits](https://arxiv.org/html/2407.02722v1#A1){#id602}
+
+### Published
+
+2024 IEEE Workshop on Signal Processing Systems (SiPS)
+
+### Objectives
+
+Pulse design of adiabatic CZ gate. Aim to surpass widely used Slepian pulses
+
+:::
+::: {.column style="width:44%;padding-left: 1%;"}
+
+### Contributions
+
+- Proposed a new pulse shape based on a theory.
+- In certain cases, they succeeded in shortening the pulse duration maintaining the leakage error level.
+- Formulated the pulse design problem into a readily addressable optimization problem.
+
+### Issues
+
+- The design method they used is unclear. Stated that they used "general purpose optimization algorithms",
+
+:::
+::::
+
+## Problem Formulation {subtitle="Ding (2024)" .smaller}
+
+<style>
+#statement{
+    padding: 0.5em;
+    padding-top: 0.3em;
+    border: 3px solid black;
+    border-radius: 10px;
+    background: #f9f9f9;
+    /* font-size: 0.9em; */
+    font-family: serif;
+    text-align: left;
+    margin-right: 0%;
+}
+#statement h3{
+    margin-top: 0;
+    margin-bottom: 0.2em;
+    <!-- font-family: "Times New Roman", serif; -->
+    }
+#relations + .description ul{
+    list-style: none;
+}
+</style>
+
+:::: {layout="[[50,-3, 50]]"}
+
+::: {#statement}
+
+### [Problem statement]{}
+
+Determine an anti-symmetric control trajectory
+$\tilde{g}[n]$ of length $N$, where $\tilde{g}[n]$ is normalized:
+
+1. (Anti-symmetric) $\tilde{g}[n] = −\tilde{g}[N−n]$, specifically, $\tilde{g}[(N−1)/2] = 0$ for odd $N$,
+2. (Finite length) $\tilde{g}[n] = 0$ if $n < 0$ or $n > N - 1$,
+3. ($\ell_1$ normalized) $\sum_{n=0}^{N-1} \left\lvert\tilde{g}[n]\right\rvert = 2$
+
+such that $\omega^\star$is minimized, where $\omega^\star$ is defined as
+
+$$
+\omega^\star = \mathrm{min}(\omega_c),\\
+\forall \omega \geq\omega_c, \quad |G(e^{i\omega})| \leq \gamma,
+$$
+
+where $G(e^{i\omega})$ is the DTFT of $\tilde{g}[n]$ and $\gamma$ is a given parameter.
+:::
+::: {.column}
+
+### Notation
+
+$$
+  \begin{array}{cl}
+  T_s & \text{ the sampling period.} \\
+  N & \text{ the number of samples.} \\
+  \tau_d & \text{ the pulse duration.} \\
+  \end{array}
+$$
+
+<style>
+@scope(#tbl-notation){
+    figcaption {
+      visibility: hidden;
+    }
+    table {
+    display: block;
+    }
+    table tr{
+      border: none !important;
+    }
+    table td{
+      border: none;
+    }
+}
+</style>
+
+### Relations
+
+$$
+\begin{align*}
+ N &= \lfloor\tau_d / T_s\rfloor,\\
+ \tilde{g}[n]&=\tilde{g}(nT_s),\\
+ G(e^{i\omega}) &= \sum_{n=0}^{N-1} \tilde{g}[n] e^{-i \omega n}.
+\end{align*}
+$$
+
+:::
+::::
+
+## My trials {subtitle="bbbbbbbbbbc" .smaller}
+
+:::: {.columns}
+::: {.column style="border-right: 1px solid black; width: 49%; padding-right:1%; margin: 0;"}
+
+### 1. Generally known techni- ques
+
+- BFGS
+- Nelder-Mead
+
+<!-- TODO Find the best hightlight style for code blocks -->
+
+#### 1-1. Results
+
+<span style="color: blue;"> Failed </span>
+
+The gradient is zero from the start if I set the initial point to be the slepian pulse.
+
+#### 1-2. Technical details
+
+Used `scipy.optimize.minimize`
+
+::: {.absolute top=32% left=57% style="z-index: 10;"}
+<svg   width="1600" height="900" xmlns="http://www.w3.org/2000/svg">
+<rect  width="9.2%" height="37%" x="2" y="2" rx="10" ry="10" style="stroke:red;fill:none;stroke-width:3;"/>
+</svg>
+:::
+
+[hello]{.align-left}
+
+:::
+
+::: {.column style="width:48%;padding-left: 1%;"}
+
+::: {#source2}
+:::
+
+<style>
+@scope(#source1){
+  filter: drop-shadow(2px 2px 0px #dddddd);
+}
+</style>
+
+<!-- TODO Find the best hightlight style for code blocks -->
+
+```{.python code-line-numbers="false" #source1}
+def minimize(fun, x0: npt.NDArray, args=(), method=None, jac=None, hess=None,
+             hessp=None, bounds=None, constraints=(), tol=None,
+             callback=None, options=None):
+    """Minimization of scalar function of one or more variables.
+
+    Parameters
+    ----------
+    method : str or callable, optional
+        Type of solver.  Should be one of
+
+        - 'Nelder-Mead' :ref:`(see here) <optimize.minimize-neldermead>`
+        - 'Powell'      :ref:`(see here) <optimize.minimize-powell>`
+        - 'CG'          :ref:`(see here) <optimize.minimize-cg>`
+        - 'BFGS'        :ref:`(see here) <optimize.minimize-bfgs>`
+        - 'Newton-CG'   :ref:`(see here) <optimize.minimize-newtoncg>`
+        - 'L-BFGS-B'    :ref:`(see here) <optimize.minimize-lbfgsb>`
+        - 'TNC'         :ref:`(see here) <optimize.minimize-tnc>`
+        - 'COBYLA'      :ref:`(see here) <optimize.minimize-cobyla>`
+        - 'COBYQA'      :ref:`(see here) <optimize.minimize-cobyqa>`
+        - 'SLSQP'       :ref:`(see here) <optimize.minimize-slsqp>`
+        - 'trust-constr':ref:`(see here) <optimize.minimize-trustconstr>`
+        - 'dogleg'      :ref:`(see here) <optimize.minimize-dogleg>`
+        - 'trust-ncg'   :ref:`(see here) <optimize.minimize-trustncg>`
+        - 'trust-exact' :ref:`(see here) <optimize.minimize-trustexact>`
+        - 'trust-krylov' :ref:`(see here) <optimize.minimize-trustkrylov>`
+        - custom - a callable object, see below for description.
+
+        If not given, chosen to be one of ``BFGS``, ``L-BFGS-B``, ``SLSQP``,
+        depending on whether or not the problem has constraints or bounds.
+        """
+```
+
+:::
+
+::::
+
+# Simulation
+
+## Technical details
+
+### Goertzel's algorithm for DTFT calculation
+
+I wrote a C module for this task to speed up the simulation.
+
+DIfficulties:
+
+- Complex number handling in C and Python interop
+- Memory management between C and Python
+- Performance tuning in C
+
+## Summary & Future work
+
+:::: {.columns}
+::: {.column style="border-right: 1px solid black; width: 49%; padding-right:1%; margin: 0;"}
+
+### Summary
+
+- Proposed a new waveform of the adiabatic `CPHASE` gate.
+- Exhibited that this approach is applicable both in simulation and analysis
+- In the same simulation setup, succeeded to show better performance than
+  the previous research.
+
+:::
+::: {.column style="width:44%;padding-left: 1%;"}
+
+### Future work
+
+- Experimental demonstration
+
+::: {.block-rmk }
+If you are interested in this research,
+contact me to get access to the repo. (Now private)
+:::
+
+:::
+::::
+
+## AWG Specs
+
+|                           | QBLOX<br>QCM | Zurich Ins.<br>SHFQC+ | Keysight<br>M5300A | Tektronix<br>5014 |
+| :------------------------ | :----------: | :-------------------: | :----------------: | :---------------: |
+| $F_s\; \mathrm{(GSa/s)}$  |      1       |           2           |         5          |        1.2        |
+| $bw \;\mathrm{(GHz)}$[^1] |     0.4      |          0.8          |         2          |
+
+: Table. AWG specs {}
+
+[^1]: Searched, 2026-01-19

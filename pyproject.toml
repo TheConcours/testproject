@@ -1,0 +1,26 @@
+[project]
+authors = [
+  { name = "Kazuki Hamada", email = "hamada.kazuki.36h@st.kyoto-u.ac.jp" },
+]
+name = "reproduction"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["matplotlib>=3.10.8", "numpy>=2.4.0", "scipy>=1.16.3"]
+
+[dependency-groups]
+dev = [
+    "euporie>=2.10.3",
+    "ipython>=9.9.0",
+    "jupyterlab>=4.5.1",
+    "pytest>=9.0.1",
+]
+
+[build-system]
+requires = ["uv-build"]
+build-backend = "uv_build"
+
+[tool.ruff.lint]
+ignore = ["E731", "E741"]
+unfixable = ["F401"]

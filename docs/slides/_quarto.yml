@@ -1,0 +1,31 @@
+date-format: "medium"
+from: markdown+emoji
+editor: visual
+format:
+  revealjs:
+    code-block-height: 10000px
+    mermaid-format: png
+    mermaid:
+      theme: forest
+    width: 1600
+    height: 900
+    margin: 0.1
+    min-scale: 0.2
+    max-scale: 2.0
+    footer: Kyoto University VLSI Research Group
+    logo: https://upload.wikimedia.org/wikipedia/commons/a/a5/Kyoto_University_emblem.svg
+    center: false
+    slide-number: true
+    show-slide-number: all
+    menu:
+      numbers: true
+    # @allowed([
+    #   'none', 'fade', 'slide',
+    #   'convex', 'concave', 'zoom' ])
+    # transition: none
+    # scrollable: false
+    # chalkboard: true
+    theme:
+      - default
+      - /home/khamada/.config/quarto/custom.scss
+      - ./custom.scss
